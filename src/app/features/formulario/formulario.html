@@ -1,0 +1,84 @@
+<div class="p-5">
+    <form [formGroup]="productoForm" (ngSubmit)="registrar()" class="max-w-md mx-auto">
+        <h2 class="text-2xl font-bold mb-6 dark:text-white">Registro de productos</h2>
+
+        <div class="relative z-0 w-full mb-5 group">
+            <input type="text" formControlName="codigo" id="codigo"
+                class="block py-2.5 px-0 w-full text-sm text-gray-900 bg-transparent border-0 border-b-2 border-gray-300 appearance-none dark:text-white dark:border-gray-600 dark:focus:border-blue-500 focus:outline-none focus:ring-0 focus:border-blue-600 peer"
+                [class.border-red-500]="productoForm.get('codigo')?.invalid && productoForm.get('codigo')?.touched"
+                placeholder=" " />
+            <label for="codigo"
+                class="peer-focus:font-medium absolute text-sm text-gray-500 dark:text-gray-400 duration-300 transform -translate-y-6 scale-75 top-3 -z-10 origin-[0] peer-focus:start-0 peer-focus:text-blue-600 peer-focus:dark:text-blue-500 peer-placeholder-shown:scale-100 peer-placeholder-shown:translate-y-0 peer-focus:scale-75 peer-focus:-translate-y-6">ID</label>
+
+            <div *ngIf="productoForm.get('codigo')?.invalid && productoForm.get('codigo')?.touched"
+                class="text-xs text-red-500 mt-1">
+                <span *ngIf="productoForm.get('codigo')?.errors?.['required']">El código es obligatorio.</span>
+                <span *ngIf="productoForm.get('codigo')?.errors?.['pattern']">Solo letras y números.</span>
+                <span *ngIf="productoForm.get('codigo')?.errors?.['minlength']">Mínimo 3 caracteres.</span>
+            </div>
+        </div>
+
+        <div class="relative z-0 w-full mb-5 group">
+            <input type="text" formControlName="nombre" id="nombre"
+                class="block py-2.5 px-0 w-full text-sm text-gray-900 bg-transparent border-0 border-b-2 border-gray-300 appearance-none dark:text-white dark:border-gray-600 dark:focus:border-blue-500 focus:outline-none focus:ring-0 focus:border-blue-600 peer"
+                [class.border-red-500]="productoForm.get('nombre')?.invalid && productoForm.get('nombre')?.touched"
+                placeholder=" " />
+            <label for="nombre"
+                class="peer-focus:font-medium absolute text-sm text-gray-500 dark:text-gray-400 duration-300 transform -translate-y-6 scale-75 top-3 -z-10 origin-[0] peer-focus:start-0 peer-focus:text-blue-600 peer-focus:dark:text-blue-500 peer-placeholder-shown:scale-100 peer-placeholder-shown:translate-y-0 peer-focus:scale-75 peer-focus:-translate-y-6">Nombre
+                del Producto</label>
+
+            <div *ngIf="productoForm.get('nombre')?.invalid && productoForm.get('nombre')?.touched"
+                class="text-xs text-red-500 mt-1">
+                <span *ngIf="productoForm.get('nombre')?.errors?.['required']">El nombre es obligatorio.</span>
+                <span *ngIf="productoForm.get('nombre')?.errors?.['minlength']">Debe tener al menos 3 letras.</span>
+            </div>
+        </div>
+
+        <div class="grid md:grid-cols-2 md:gap-6">
+            <div class="relative z-0 w-full mb-5 group">
+                <input type="number" formControlName="precio" id="precio"
+                    class="block py-2.5 px-0 w-full text-sm text-gray-900 bg-transparent border-0 border-b-2 border-gray-300 appearance-none dark:text-white dark:border-gray-600 dark:focus:border-blue-500 focus:outline-none focus:ring-0 focus:border-blue-600 peer"
+                    [class.border-red-500]="productoForm.get('precio')?.invalid && productoForm.get('precio')?.touched"
+                    placeholder=" " />
+                <label for="precio"
+                    class="peer-focus:font-medium absolute text-sm text-gray-500 dark:text-gray-400 duration-300 transform -translate-y-6 scale-75 top-3 -z-10 origin-[0] peer-focus:start-0 peer-focus:text-blue-600 peer-focus:dark:text-blue-500 peer-placeholder-shown:scale-100 peer-placeholder-shown:translate-y-0 peer-focus:scale-75 peer-focus:-translate-y-6">Precio
+                    ($)</label>
+                <div *ngIf="productoForm.get('precio')?.invalid && productoForm.get('precio')?.touched"
+                    class="text-xs text-red-500 mt-1">
+                    Mínimo 0.01
+                </div>
+            </div>
+
+            <div class="relative z-0 w-full mb-5 group">
+                <input type="number" formControlName="stock" id="stock"
+                    class="block py-2.5 px-0 w-full text-sm text-gray-900 bg-transparent border-0 border-b-2 border-gray-300 appearance-none dark:text-white dark:border-gray-600 dark:focus:border-blue-500 focus:outline-none focus:ring-0 focus:border-blue-600 peer"
+                    [class.border-red-500]="productoForm.get('stock')?.invalid && productoForm.get('stock')?.touched"
+                    placeholder=" " />
+                <label for="stock"
+                    class="peer-focus:font-medium absolute text-sm text-gray-500 dark:text-gray-400 duration-300 transform -translate-y-6 scale-75 top-3 -z-10 origin-[0] peer-focus:start-0 peer-focus:text-blue-600 peer-focus:dark:text-blue-500 peer-placeholder-shown:scale-100 peer-placeholder-shown:translate-y-0 peer-focus:scale-75 peer-focus:-translate-y-6">Stock</label>
+                <div *ngIf="productoForm.get('stock')?.invalid && productoForm.get('stock')?.touched"
+                    class="text-xs text-red-500 mt-1">
+                    No puede ser negativo.
+                </div>
+            </div>
+        </div>
+
+        <div class="relative z-0 w-full mb-5 group">
+            <input type="text" formControlName="categoria" id="categoria"
+                class="block py-2.5 px-0 w-full text-sm text-gray-900 bg-transparent border-0 border-b-2 border-gray-300 appearance-none dark:text-white dark:border-gray-600 dark:focus:border-blue-500 focus:outline-none focus:ring-0 focus:border-blue-600 peer"
+                [class.border-red-500]="productoForm.get('categoria')?.invalid && productoForm.get('categoria')?.touched"
+                placeholder=" " />
+            <label for="categoria"
+                class="peer-focus:font-medium absolute text-sm text-gray-500 dark:text-gray-400 duration-300 transform -translate-y-6 scale-75 top-3 -z-10 origin-[0] peer-focus:start-0 peer-focus:text-blue-600 peer-focus:dark:text-blue-500 peer-placeholder-shown:scale-100 peer-placeholder-shown:translate-y-0 peer-focus:scale-75 peer-focus:-translate-y-6">Categoría</label>
+            <div *ngIf="productoForm.get('categoria')?.invalid && productoForm.get('categoria')?.touched"
+                class="text-xs text-red-500 mt-1">
+                La categoría es requerida.
+            </div>
+        </div>
+
+        <button type="submit" 
+            class="text-white bg-blue-700 hover:bg-blue-800 focus:ring-4 focus:outline-none focus:ring-blue-300 font-medium rounded-lg text-sm w-full sm:w-auto px-5 py-2.5 text-center dark:bg-blue-600 dark:hover:bg-blue-700 dark:focus:ring-blue-800 disabled:opacity-50 disabled:cursor-not-allowed">
+            Guardar Producto
+        </button>
+    </form>
+</div>
